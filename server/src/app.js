@@ -10,6 +10,8 @@ import { notFound } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./routes/auth.routes.js";
+import caseRoutes from "./routes/case.routes.js";
+import authorityRoutes from "./routes/authority.routes.js";
 
 const app = express();
 
@@ -38,6 +40,8 @@ app.use(
 
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/cases", caseRoutes);
+app.use("/api/authorities", authorityRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
