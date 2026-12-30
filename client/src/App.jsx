@@ -4,7 +4,8 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
-import ComingSoon from "./pages/ComingSoon.jsx";
+import NewCase from "./pages/NewCase.jsx";
+import CaseDetail from "./pages/CaseDetail.jsx";
 
 export default function App() {
   return (
@@ -15,8 +16,8 @@ export default function App() {
 
         <Route element={<ProtectedRoute />}>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/cases/new" element={<ComingSoon />} />
-          <Route path="/cases/:id" element={<ComingSoon />} />
+          <Route path="/cases/new" element={<NewCase />} />
+          <Route path="/cases/:id" element={<CaseDetail />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
