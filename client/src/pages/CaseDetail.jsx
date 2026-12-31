@@ -187,6 +187,14 @@ export default function CaseDetail() {
                     </a>
                   )}
                 </div>
+                <div className="mt-3">
+                  <Link
+                    to={`/cases/${c._id}/draft?authority=${a._id}`}
+                    className="inline-block rounded-md border border-indigo-300 px-3 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-50"
+                  >
+                    {t("draft.open")}
+                  </Link>
+                </div>
               </li>
             ))}
           </ol>

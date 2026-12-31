@@ -3,11 +3,14 @@ import { initReactI18next } from "react-i18next";
 import en from "./locales/en.js";
 import te from "./locales/te.js";
 import hi from "./locales/hi.js";
+import enDraft from "./locales/draft.en.js";
+import teDraft from "./locales/draft.te.js";
+import hiDraft from "./locales/draft.hi.js";
 
 const resources = {
-  en: { translation: en },
-  te: { translation: te },
-  hi: { translation: hi },
+  en: { translation: { ...en, ...enDraft } },
+  te: { translation: { ...te, ...teDraft } },
+  hi: { translation: { ...hi, ...hiDraft } },
 };
 
 function getInitialLanguage() {

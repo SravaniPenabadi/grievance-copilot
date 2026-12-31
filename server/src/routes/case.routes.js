@@ -8,6 +8,7 @@ import {
   getRoute,
   deleteCase,
 } from "../controllers/case.controller.js";
+import { getDraft, downloadDraftPdf } from "../controllers/draft.controller.js";
 import { protect } from "../middleware/auth.js";
 import { validate } from "../middleware/validate.js";
 import { createCaseSchema, updateCaseSchema, eventSchema } from "../validators/case.validators.js";
@@ -26,5 +27,7 @@ router
 
 router.post("/:id/events", validate(eventSchema), addEvent);
 router.get("/:id/route", getRoute);
+router.get("/:id/draft", getDraft);
+router.get("/:id/draft/pdf", downloadDraftPdf);
 
 export default router;
