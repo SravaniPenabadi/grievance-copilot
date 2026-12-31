@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
+import { env } from "../config/env.js";
 import { register, login, logout, me } from "../controllers/auth.controller.js";
 import { protect } from "../middleware/auth.js";
 import { validate } from "../middleware/validate.js";
@@ -13,6 +14,7 @@ const authLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: { message: "Too many attempts, try again later" },
+  skip: () => env.nodeEnv === "test",
 });
 
 router.post("/register", authLimiter, validate(registerSchema), register);
